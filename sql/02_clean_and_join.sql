@@ -1,4 +1,7 @@
-## Query 1: How many rows in each table?
+-- 01_explore_data.sql
+-- First look at the Olist data before cleaning
+
+-- 1. Number of rows in each table
 SELECT 'orders' AS table_name, COUNT(*) AS row_count
 FROM `loyal-glass-371423-493111.olist.orders`
 UNION ALL
@@ -8,13 +11,13 @@ UNION ALL
 SELECT 'reviews', COUNT(*)
 FROM `loyal-glass-371423-493111.olist.reviews`;
 
-## Query 2: What order statuses are there?
+-- 2. Orders by status
 SELECT order_status, COUNT(*) AS orders
 FROM `loyal-glass-371423-493111.olist.orders`
 GROUP BY order_status
 ORDER BY orders DESC;
 
-## Query 3: Are dates missing for delivered orders?
+-- 3. Missing dates and date range for delivered orders
 SELECT
   COUNT(*) AS delivered_orders,
   COUNTIF(order_approved_at IS NULL) AS missing_approved,
@@ -25,7 +28,7 @@ SELECT
 FROM `loyal-glass-371423-493111.olist.orders`
 WHERE order_status = 'delivered';
 
-## Query 4: Does every order have exactly one review?
+-- 4. Do some orders have more than one review?
 SELECT
   COUNT(*) AS reviews,
   COUNT(DISTINCT order_id) AS orders_with_a_review
